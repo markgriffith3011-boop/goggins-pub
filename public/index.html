@@ -283,7 +283,7 @@
       <li><a href="#story" data-nav="story">Our Story</a></li>
       <li><a href="#menu" data-nav="menu">Menu</a></li>
       <li><a href="#whatson" data-nav="whatson">What's On</a></li>
-      <li><a href="#book" data-nav="book">Book</a></li>
+      <li><a href="#book" data-nav="book">Contact</a></li>
     </ul>
   </nav>
 </header>
@@ -314,10 +314,6 @@
             <p class="eyebrow" style="color:var(--gilt)" data-today></p>
             <h1 style="margin-top:14px">Your local on Monkstown Road since 1957.</h1>
             <p class="lede" id="after-lede">Pints, the match on and a seat by the window. Food is likely from January.</p>
-            <div class="btn-row">
-              <a class="btn btn-gilt" href="#book">Book a table</a>
-              <a class="btn btn-line" href="#whatson">What's on this week</a>
-            </div>
           </div>
         </div>
       </div>
@@ -448,7 +444,7 @@
 
   <!-- BOOK -->
   <div data-page="book" hidden>
-    <section class="page-head"><div class="wrap"><p class="eyebrow" data-when="before">Before we open</p><p class="eyebrow" data-when="after" hidden>Tables & enquiries</p><h1 data-when="before">Register your interest</h1><h1 data-when="after" hidden>Book a table</h1></div></section>
+    <section class="page-head"><div class="wrap"><p class="eyebrow" data-when="before">Before we open</p><p class="eyebrow" data-when="after" hidden>Christmas parties & enquiries</p><h1 data-when="before">Register your interest</h1><h1 data-when="after" hidden>Get in touch</h1></div></section>
     <section class="band">
       <div class="wrap book-grid">
         <div>
@@ -467,18 +463,14 @@
             <div><button class="btn btn-ink" type="submit">Keep me posted</button></div>
             <p class="form-note" hidden></p>
           </form>
-          <form data-mailto="Table booking request" data-when="after" hidden aria-label="Book a table">
+          <form data-mailto="Website enquiry" data-when="after" hidden aria-label="Send an enquiry">
             <div class="row2">
               <div class="field"><label for="a-bk-name">Name</label><input id="a-bk-name" required autocomplete="name"></div>
               <div class="field"><label for="a-bk-email">Email</label><input id="a-bk-email" type="email" required autocomplete="email"></div>
             </div>
-            <div class="row3">
-              <div class="field"><label for="a-bk-date">Date</label><input id="a-bk-date" type="date" min="2026-11-27" required></div>
-              <div class="field"><label for="a-bk-time">Time</label><input id="a-bk-time" type="time" required></div>
-              <div class="field"><label for="a-bk-size">Guests</label><select id="a-bk-size"><option>2</option><option>3–4</option><option>5–8</option><option>9–15</option><option>16+</option></select></div>
-            </div>
-            <div class="field"><label for="a-bk-notes">Anything else?</label><textarea id="a-bk-notes" rows="4" placeholder="Birthday, high chair, a seat near the screen…"></textarea></div>
-            <div><button class="btn btn-ink" type="submit">Request booking</button></div>
+            <div class="field"><label for="a-bk-type">What's it about?</label><select id="a-bk-type"><option>Christmas party</option><option>Upstairs lounge hire</option><option>General enquiry</option></select></div>
+            <div class="field"><label for="a-bk-notes">Message</label><textarea id="a-bk-notes" rows="5" placeholder="Date, rough numbers, anything we should know…"></textarea></div>
+            <div><button class="btn btn-ink" type="submit">Send enquiry</button></div>
             <p class="form-note" hidden></p>
           </form>
         </div>
@@ -534,7 +526,7 @@
     $('book-address').innerHTML = addr; $('book-email').textContent = G.email;
     $('visit').innerHTML = `<div><p class="eyebrow">Find us</p><h3 style="margin-top:10px">99 Monkstown Road</h3><address>${addr}</address><div class="btn-row" style="margin-top:18px"><a class="text-link" href="https://maps.google.com/?q=Goggins+99+Monkstown+Road+Monkstown+Co+Dublin" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
       <div><p class="eyebrow">Opening hours</p><h3 style="margin-top:10px">Every week</h3><table class="hours">${hours}</table></div>
-      <div><p class="eyebrow">Contact</p><h3 style="margin-top:10px">Get in touch</h3><p style="color:var(--muted)">${esc(G.email)}</p><div class="btn-row" style="margin-top:18px"><a class="btn btn-ink" href="#book">Book or enquire</a></div></div>`;
+      <div><p class="eyebrow">Contact</p><h3 style="margin-top:10px">Get in touch</h3><p style="color:var(--muted)">${esc(G.email)}</p><div class="btn-row" style="margin-top:18px"><a class="btn btn-ink" href="#book">Send an enquiry</a></div></div>`;
 
     // On opening day the open-version hero leads with the grand opening
     if (new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin' }).format(new Date()) === '2026-11-27') {
