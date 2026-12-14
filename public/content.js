@@ -2,7 +2,8 @@
 window.GOGGINS = {
   address: ['99 Monkstown Road', 'Monkstown, Co. Dublin', 'A94 Y8D8'],
   email: 'info@gogginspub.com',
-  phone: 'Phone number to confirm',
+  phone: '01 515 4893',
+  phoneTel: '+35315154893',
   opening: { iso: '2026-11-27T15:00:00Z', label: 'Friday 27 November 2026, 3pm', short: '27 November' },
 
   hours: [
@@ -92,7 +93,7 @@ window.GOGGINS = {
     'Logo files (chosen concept, outlined vector)',
     'Professional photos: bar, upstairs lounge, food, pints, staff',
     'Final food menu and prices',
-    'Confirmed phone number and booking system',
+    'Booking system',
     'Confirmed weekly events and December programme',
   ],
 };

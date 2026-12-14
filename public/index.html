@@ -6,7 +6,7 @@
 <meta property="og:description" content="A great local since 1957. Back open on Monkstown Road.">
 <meta property="og:image" content="https://gogginspub.com/img/photos/og.jpg">
 <meta property="og:url" content="https://gogginspub.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Goggins of Monkstown","url":"https://gogginspub.com","email":"info@gogginspub.com","foundingDate":"1957","image":"https://gogginspub.com/img/photos/hero.jpg","sameAs":["https://www.instagram.com/gogginspub"],"address":{"@type":"PostalAddress","streetAddress":"99 Monkstown Road","addressLocality":"Monkstown","addressRegion":"Co. Dublin","postalCode":"A94 Y8D8","addressCountry":"IE"},"geo":{"@type":"GeoCoordinates","latitude":53.2931,"longitude":-6.1536},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"15:00","closes":"23:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"15:00","closes":"00:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"12:00","closes":"00:30"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Goggins of Monkstown","url":"https://gogginspub.com","telephone":"+353 1 515 4893","email":"info@gogginspub.com","foundingDate":"1957","image":"https://gogginspub.com/img/photos/hero.jpg","sameAs":["https://www.instagram.com/gogginspub"],"address":{"@type":"PostalAddress","streetAddress":"99 Monkstown Road","addressLocality":"Monkstown","addressRegion":"Co. Dublin","postalCode":"A94 Y8D8","addressCountry":"IE"},"geo":{"@type":"GeoCoordinates","latitude":53.2931,"longitude":-6.1536},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"15:00","closes":"23:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"15:00","closes":"00:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"12:00","closes":"00:30"}]}</script>
 <link rel="canonical" href="https://gogginspub.com/">
 <meta name="theme-color" content="#8A1C2B">
 <link rel="apple-touch-icon" href="/img/mark-gold.png">
@@ -57,6 +57,7 @@
   nav.main ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; padding-block: 10px; }
   nav.main a { color: #E9DFC8; text-decoration: none; font: 600 12px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; padding: 6px 0; border-bottom: 1px solid transparent; }
   nav.main a:hover, nav.main a.is-active { color: var(--gilt); border-bottom-color: var(--gilt); }
+  nav.main a.nav-call { color: var(--gilt); white-space: nowrap; }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; font: 600 13px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; border: 1.5px solid var(--gilt); cursor: pointer; transition: background .2s, color .2s; }
   .btn-gilt { background: var(--gold-grad); color: var(--wine-deep); border-color: #C9AD74; }
@@ -284,6 +285,7 @@
       <li><a href="#menu" data-nav="menu">Menu</a></li>
       <li><a href="#whatson" data-nav="whatson">What's On</a></li>
       <li><a href="#book" data-nav="book">Contact</a></li>
+      <li><a href="tel:+35315154893" class="nav-call" aria-label="Call Goggins on 01 515 4893">Call 01 515 4893</a></li>
     </ul>
   </nav>
 </header>
@@ -478,6 +480,7 @@
           <h3>Find us</h3>
           <p id="book-address"></p>
           <h3>Get in touch</h3>
+          <p id="book-phone"></p>
           <p id="book-email"></p>
           <p style="font-size:14px;color:#DCC9B4">Group of 12 or more? Ask about the upstairs lounge.</p>
         </aside>
@@ -490,7 +493,7 @@
   <div class="wrap">
     <div class="foot">
       <div><div class="logo" id="logo-foot"></div><p style="margin-top:16px;max-width:34ch">A family pub on Monkstown Road since 1957. Back open since 27 November 2026.</p></div>
-      <div><h4>Visit</h4><address id="foot-address"></address><p style="margin-top:12px" id="foot-email"></p></div>
+      <div><h4>Visit</h4><address id="foot-address"></address><p style="margin-top:12px" id="foot-phone"></p><p id="foot-email"></p></div>
       <div><h4>Opening hours</h4><table class="hours" id="foot-hours"></table></div>
     </div>
     <div class="foot-base"><span>© 2026 Goggins of Monkstown</span><span>99 Monkstown Road, Monkstown, Co. Dublin · <a href="https://www.instagram.com/gogginspub" target="_blank" rel="noopener">Instagram</a></span></div>
@@ -522,11 +525,12 @@
 
     const addr = G.address.map(esc).join('<br>');
     const hours = G.hours.map((h) => `<tr><td>${h[0]}</td><td>${h[1]} – ${h[2]}</td></tr>`).join('');
-    $('foot-address').innerHTML = addr; $('foot-email').textContent = G.email; $('foot-hours').innerHTML = hours;
-    $('book-address').innerHTML = addr; $('book-email').textContent = G.email;
+    const tel = `<a href="tel:${esc(G.phoneTel)}">${esc(G.phone)}</a>`;
+    $('foot-address').innerHTML = addr; $('foot-phone').innerHTML = tel; $('foot-email').textContent = G.email; $('foot-hours').innerHTML = hours;
+    $('book-address').innerHTML = addr; $('book-phone').innerHTML = tel; $('book-email').textContent = G.email;
     $('visit').innerHTML = `<div><p class="eyebrow">Find us</p><h3 style="margin-top:10px">99 Monkstown Road</h3><address>${addr}</address><div class="btn-row" style="margin-top:18px"><a class="text-link" href="https://maps.google.com/?q=Goggins+99+Monkstown+Road+Monkstown+Co+Dublin" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
       <div><p class="eyebrow">Opening hours</p><h3 style="margin-top:10px">Every week</h3><table class="hours">${hours}</table></div>
-      <div><p class="eyebrow">Contact</p><h3 style="margin-top:10px">Get in touch</h3><p style="color:var(--muted)">${esc(G.email)}</p><div class="btn-row" style="margin-top:18px"><a class="btn btn-ink" href="#book">Send an enquiry</a></div></div>`;
+      <div><p class="eyebrow">Contact</p><h3 style="margin-top:10px">Get in touch</h3><p style="color:var(--muted)">${tel}</p><p style="color:var(--muted)">${esc(G.email)}</p><div class="btn-row" style="margin-top:18px"><a class="btn btn-ink" href="#book">Send an enquiry</a></div></div>`;
 
     // On opening day the open-version hero leads with the grand opening
     if (new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin' }).format(new Date()) === '2026-11-27') {
