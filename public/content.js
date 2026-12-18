@@ -16,6 +16,19 @@ window.GOGGINS = {
     ['Sunday', '12:00', '00:30'],
   ],
 
+  // Christmas hours, from the pub's Instagram story (18 Dec). Shown on the site until 'until'; the "Open today" line uses them on these dates.
+  // [date, name, short date, opens, closes]; no times = closed.
+  christmasHours: {
+    until: '2026-12-31',
+    days: [
+      ['2026-12-24', 'Christmas Eve', 'Thu 24 Dec', '14:00', '22:00'],
+      ['2026-12-25', 'Christmas Day', 'Fri 25 Dec', '', ''],
+      ['2026-12-26', "St Stephen's Day", 'Sat 26 Dec', '14:00', '22:00'],
+      ['2026-12-27', 'Sunday', 'Sun 27 Dec', '14:00', '00:30'],
+      ['2026-12-31', "New Year's Eve", 'Thu 31 Dec', '15:00', '00:30'],
+    ],
+  },
+
   storyIntro: [
     'Goggins has been on Monkstown Road since 1957. It has been a family pub its entire life — passed down through generations, each putting their own mark on it while keeping the things that made it worth keeping.',
     'After a difficult few years and more than two years with the doors shut, Goggins reopened on Friday 27 November 2026 under new family management, with a new red front and a refurbished bar. The intention is to get back to what Goggins has always been: a good local pub for a great part of Dublin.',
@@ -158,10 +171,20 @@ window.GG = (function () {
     }, 1000);
   }
 
+  const dublinDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin' }).format(new Date());
+
+  // Christmas hours rows while they are still current, otherwise an empty list.
+  function christmasDays() {
+    const x = G.christmasHours;
+    return x && dublinDate() <= x.until ? x.days : [];
+  }
+
   function todayHours() {
     const day = new Intl.DateTimeFormat('en-IE', { weekday: 'long', timeZone: 'Europe/Dublin' }).format(new Date());
+    const special = christmasDays().find((d) => d[0] === dublinDate());
+    if (special) return { day, open: special[3], close: special[4], closed: !special[3], name: special[1] };
     const row = G.hours.find((h) => h[0] === day) || G.hours[0];
-    return { day, open: row[1], close: row[2] };
+    return { day, open: row[1], close: row[2], closed: false };
   }
 
   function forms() {
@@ -191,11 +214,11 @@ window.GG = (function () {
     setMode(Date.now() >= new Date(G.opening.iso).getTime() ? 'after' : 'before');
     document.querySelectorAll('[data-today]').forEach((el) => {
       const t = todayHours();
-      el.textContent = `Open today ${t.open}–${t.close}`;
+      el.textContent = t.closed ? `Closed today, ${t.name}` : `Open today ${t.open}–${t.close}`;
     });
     countdown();
     forms();
   }
 
-  return { G, esc, init, todayHours };
+  return { G, esc, init, todayHours, christmasDays };
 })();
