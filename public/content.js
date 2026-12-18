@@ -77,7 +77,6 @@ window.GOGGINS = {
   december: [
     ['Sat 5 Dec', 'Live Music', 'In the back bar from 10pm.'],
     ['All month', 'Christmas Parties', 'The upstairs lounge takes 25 to 40.'],
-    ['Sat 26 Dec', "St Stephen's Day", 'Leopardstown Christmas racing on the TVs.'],
     ['Sun 27 Dec', 'Munster v Leinster', 'On the screens from 6pm. Kick-off 7.45pm.'],
     ['Thu 31 Dec', "New Year's Eve", 'See the year out at the local.'],
   ],
@@ -85,7 +84,6 @@ window.GOGGINS = {
   sports: [
     ['Weekends', 'Premier League', 'The weekend fixtures on every screen.'],
     ['December', 'Champions Cup Rugby', 'Leinster and Munster, on every screen.'],
-    ['26–29 Dec', 'Leopardstown Christmas Festival', 'The racing on the TVs.'],
     ['Sun 27 Dec', 'Munster v Leinster', 'On the screens from 6pm. Kick-off 7.45pm at Thomond Park.'],
     ['New year', 'GAA & Six Nations', 'On every screen.'],
   ],
