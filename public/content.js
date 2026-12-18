@@ -189,22 +189,48 @@ window.GG = (function () {
 
   function forms() {
     document.querySelectorAll('form[data-mailto]').forEach((f) => {
-      f.addEventListener('submit', (e) => {
+      // Hidden spam trap: people never see this box, bots fill it in.
+      const trap = document.createElement('input');
+      trap.name = 'website'; trap.tabIndex = -1; trap.autocomplete = 'off'; trap.setAttribute('aria-hidden', 'true');
+      trap.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
+      f.appendChild(trap);
+
+      f.addEventListener('submit', async (e) => {
         e.preventDefault();
         const lines = [];
+        let name = '', email = '';
         f.querySelectorAll('input, select, textarea').forEach((el) => {
+          if (el === trap) return;
           const lab = el.closest('label') || (el.id && f.querySelector(`label[for="${el.id}"]`));
-          const name = (lab ? lab.textContent : (el.placeholder || el.name || '')).trim();
-          if (el.type === 'checkbox') { if (el.checked) lines.push('Interested in: ' + name); }
-          else if (el.value) lines.push(name + ': ' + el.value);
+          const label = (lab ? lab.textContent : (el.placeholder || el.name || '')).trim();
+          if (el.type === 'checkbox') { if (el.checked) lines.push('Interested in: ' + label); return; }
+          if (el.type === 'email') email = el.value.trim();
+          else if (el.autocomplete === 'name') name = el.value.trim();
+          if (el.value) lines.push(label + ': ' + el.value);
         });
-        const subject = 'Website: ' + (f.dataset.mailto || 'Enquiry');
-        location.href = 'mailto:' + G.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n') + '\n');
+        const kind = f.dataset.mailto || 'Enquiry';
         const note = f.querySelector('.form-note');
-        if (note) { note.hidden = false; note.textContent = 'Your email app should open with your details filled in. Press send and we will be in touch. If nothing opened, email us at ' + G.email + '.'; }
+        const btn = f.querySelector('button[type="submit"]');
+        const say = (t) => { if (note) { note.hidden = false; note.textContent = t; } };
+        if (btn) btn.disabled = true;
+        say('Sending…');
+        try {
+          const r = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind, name, email, lines, website: trap.value }) });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || !j.ok) throw new Error('not sent');
+          f.reset();
+          say(kind === 'Mailing list signup' ? "Thanks, you're on the list." : "Thanks, your message is with us. We'll be in touch soon.");
+        } catch (err) {
+          // Fallback: open the visitor's email app with the details filled in, as before.
+          location.href = 'mailto:' + G.email + '?subject=' + encodeURIComponent('Website: ' + kind) + '&body=' + encodeURIComponent(lines.join('\n') + '\n');
+          say('Your email app should open with your details filled in. Press send and we will be in touch. If nothing opened, email us at ' + G.email + '.');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
       });
     });
   }
+
 
   function init() {
     window.addEventListener('hashchange', () => { const t = route(); if (t) t.scrollIntoView(); else window.scrollTo(0, 0); });
