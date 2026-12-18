@@ -68,14 +68,13 @@ window.GOGGINS = {
   ],
 
   weekly: [
-    ['Monday', 'Quiet Monday', 'The easy start to the week. Fire on, papers out.', 'From 5pm'],
+    ['Monday', 'Quiet Monday', 'The easy start to the week. Fire on, papers out.', 'From 3pm'],
     ['Friday', 'After Work', 'Doors open at 3pm and a full bar by six.', 'From 3pm'],
     ['Saturday', 'Live Music', 'Local acts, from folk to covers.', 'From 10pm'],
     ['Sunday', 'Sunday Sport', 'The match on every screen. Sunday roasts are coming in the new year.', 'From 12pm'],
   ],
 
   december: [
-    ['Sat 5 Dec', 'Live Music', 'In the back bar from 10pm.'],
     ['All month', 'Christmas Parties', 'The upstairs lounge takes 25 to 40.'],
     ['Sun 27 Dec', 'Munster v Leinster', 'On the screens from 6pm. Kick-off 7.45pm.'],
     ['Thu 31 Dec', "New Year's Eve", 'See the year out at the local.'],
@@ -110,11 +109,16 @@ window.GG = (function () {
   function route() {
     const pages = [...document.querySelectorAll('[data-page]')];
     const ids = pages.map((p) => p.dataset.page);
-    const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0];
+    const hash = location.hash.slice(1);
+    let id = ids.includes(hash) ? hash : null;
+    // A link to a section inside a page (e.g. #signup) opens that page and returns the section to scroll to.
+    const target = !id && hash ? document.getElementById(hash) : null;
+    if (!id) { const host = target && target.closest('[data-page]'); id = host ? host.dataset.page : ids[0]; }
     pages.forEach((p) => (p.hidden = p.dataset.page !== id));
     document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('is-active', a.dataset.nav === id));
     document.body.dataset.current = id;
     trackPage(id);
+    return target;
   }
 
   // Each section counts as its own page in Vercel Analytics (/, /story, /menu, /whatson, /book).
@@ -180,8 +184,9 @@ window.GG = (function () {
   }
 
   function init() {
-    window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
-    route();
+    window.addEventListener('hashchange', () => { const t = route(); if (t) t.scrollIntoView(); else window.scrollTo(0, 0); });
+    const first = route();
+    if (first) requestAnimationFrame(() => first.scrollIntoView());
     document.querySelectorAll('[data-mode-btn]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.modeBtn)));
     setMode(Date.now() >= new Date(G.opening.iso).getTime() ? 'after' : 'before');
     document.querySelectorAll('[data-today]').forEach((el) => {

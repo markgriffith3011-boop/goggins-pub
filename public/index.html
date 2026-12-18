@@ -7,6 +7,7 @@
 <meta property="og:image" content="https://gogginspub.com/img/photos/og.jpg">
 <meta property="og:url" content="https://gogginspub.com/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Goggins of Monkstown","url":"https://gogginspub.com","telephone":"+353 1 515 4893","email":"info@gogginspub.com","foundingDate":"1957","image":"https://gogginspub.com/img/photos/hero.jpg","sameAs":["https://www.instagram.com/gogginspub"],"address":{"@type":"PostalAddress","streetAddress":"99 Monkstown Road","addressLocality":"Monkstown","addressRegion":"Co. Dublin","postalCode":"A94 Y8D8","addressCountry":"IE"},"geo":{"@type":"GeoCoordinates","latitude":53.2931,"longitude":-6.1536},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"15:00","closes":"23:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"15:00","closes":"00:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"12:00","closes":"00:30"}]}</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Event","name":"Munster v Leinster on the big screen at Goggins","description":"Munster v Leinster in the Champions Cup, shown live on the screens at Goggins of Monkstown. Screens on from 6pm, kick-off 7.45pm.","startDate":"2026-12-27T18:00:00+00:00","endDate":"2026-12-27T22:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","isAccessibleForFree":true,"image":"https://gogginspub.com/img/photos/whatson-head.jpg","location":{"@type":"BarOrPub","name":"Goggins of Monkstown","address":{"@type":"PostalAddress","streetAddress":"99 Monkstown Road","addressLocality":"Monkstown","addressRegion":"Co. Dublin","postalCode":"A94 Y8D8","addressCountry":"IE"}},"organizer":{"@type":"Organization","name":"Goggins of Monkstown","url":"https://gogginspub.com"}},{"@context":"https://schema.org","@type":"Event","name":"New Year's Eve at Goggins","description":"See the year out at Goggins of Monkstown, your local on Monkstown Road.","startDate":"2026-12-31","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","isAccessibleForFree":true,"image":"https://gogginspub.com/img/photos/hero.jpg","location":{"@type":"BarOrPub","name":"Goggins of Monkstown","address":{"@type":"PostalAddress","streetAddress":"99 Monkstown Road","addressLocality":"Monkstown","addressRegion":"Co. Dublin","postalCode":"A94 Y8D8","addressCountry":"IE"}},"organizer":{"@type":"Organization","name":"Goggins of Monkstown","url":"https://gogginspub.com"}}]</script>
 <link rel="canonical" href="https://gogginspub.com/">
 <meta name="theme-color" content="#8A1C2B">
 <link rel="apple-touch-icon" href="/img/mark-gold.png">
@@ -226,7 +227,7 @@
 
   /* Get the news strip */
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .news { background: var(--wine-deep); color: #E6DDCB; padding-block: 30px; border-top: 1px solid rgba(201,168,102,.35); }
+  .news { scroll-margin-top: 200px; background: var(--wine-deep); color: #E6DDCB; padding-block: 30px; border-top: 1px solid rgba(201,168,102,.35); }
   .news-inner { display: grid; grid-template-columns: 1fr 1.5fr; gap: 28px; align-items: center; }
   .news h2 { font-size: 28px; color: #F5EFE3; }
   .news-inner > div > p { font-size: 15px; color: #E3D2BE; margin-top: 6px; }
@@ -331,7 +332,7 @@
       </div>
     </section>
 
-    <section class="news" aria-labelledby="a-news-title">
+    <section class="news" id="signup" aria-labelledby="a-news-title">
       <div class="wrap news-inner">
         <div><p class="eyebrow" style="color:var(--gilt)">Mailing list</p><h2 id="a-news-title" style="margin-top:8px">Get the news</h2><p>First word on Christmas bookings, events and what's on.</p></div>
         <form data-mailto="Mailing list signup" aria-label="Get the news">
@@ -517,7 +518,7 @@
     $('wo-sport').innerHTML = notice(G.sports.map((s) => [s[0], s[1], s[2], '']));
 
     const item = (i) => `<li><div class="line"><h3>${esc(i[0])}</h3><span class="dots"></span><b>${esc(i[2])}</b></div><p>${esc(i[1])}</p></li>`;
-        $('menu-list').innerHTML = `<div style="grid-column:1/-1;text-align:center;max-width:52ch;margin:0 auto;padding:24px 0"><h2 style="font-size:clamp(28px,3.4vw,38px)">Food is on the way</h2><p style="margin-top:14px;opacity:.85">Food will likely not be served until January. The bar is open now with a full range of drinks. Join the mailing list and we'll send you the food menu first.</p><div style="margin-top:24px;display:flex;justify-content:center"><a class="btn btn-ink" href="#home">Join the mailing list</a></div></div>`;
+        $('menu-list').innerHTML = `<div style="grid-column:1/-1;text-align:center;max-width:52ch;margin:0 auto;padding:24px 0"><h2 style="font-size:clamp(28px,3.4vw,38px)">Food is on the way</h2><p style="margin-top:14px;opacity:.85">Food will likely not be served until January. The bar is open now with a full range of drinks. Join the mailing list and we'll send you the food menu first.</p><div style="margin-top:24px;display:flex;justify-content:center"><a class="btn btn-ink" href="#signup">Join the mailing list</a></div></div>`;
 
     $('story-intro').innerHTML = G.storyIntro.map((p) => `<p>${esc(p)}</p>`).join('');
     $('timeline').innerHTML = G.timeline.map((t) => `<div class="t-item"><span class="yr">${esc(t.year)}</span><div><p>${esc(t.text)}</p>${t.images ? `<div class="t-photos${t.colour ? ' colour' : ''}">${t.images.map((im, n) => `<figure><img src="${typeof im === 'string' ? im : im.src}" alt="${esc(typeof im === 'string' ? `Goggins in the ${t.year}, photo ${n + 1}` : im.alt)}" loading="lazy"></figure>`).join('')}</div>` : ''}</div></div>`).join('');
@@ -526,11 +527,12 @@
     const addr = G.address.map(esc).join('<br>');
     const hours = G.hours.map((h) => `<tr><td>${h[0]}</td><td>${h[1]} – ${h[2]}</td></tr>`).join('');
     const tel = `<a href="tel:${esc(G.phoneTel)}">${esc(G.phone)}</a>`;
-    $('foot-address').innerHTML = addr; $('foot-phone').innerHTML = tel; $('foot-email').textContent = G.email; $('foot-hours').innerHTML = hours;
-    $('book-address').innerHTML = addr; $('book-phone').innerHTML = tel; $('book-email').textContent = G.email;
+    const mail = `<a href="mailto:${esc(G.email)}">${esc(G.email)}</a>`;
+    $('foot-address').innerHTML = addr; $('foot-phone').innerHTML = tel; $('foot-email').innerHTML = mail; $('foot-hours').innerHTML = hours;
+    $('book-address').innerHTML = addr; $('book-phone').innerHTML = tel; $('book-email').innerHTML = mail;
     $('visit').innerHTML = `<div><p class="eyebrow">Find us</p><h3 style="margin-top:10px">99 Monkstown Road</h3><address>${addr}</address><div class="btn-row" style="margin-top:18px"><a class="text-link" href="https://maps.google.com/?q=Goggins+99+Monkstown+Road+Monkstown+Co+Dublin" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
       <div><p class="eyebrow">Opening hours</p><h3 style="margin-top:10px">Every week</h3><table class="hours">${hours}</table></div>
-      <div><p class="eyebrow">Contact</p><h3 style="margin-top:10px">Get in touch</h3><p style="color:var(--muted)">${tel}</p><p style="color:var(--muted)">${esc(G.email)}</p><div class="btn-row" style="margin-top:18px"><a class="btn btn-ink" href="#book">Send an enquiry</a></div></div>`;
+      <div><p class="eyebrow">Contact</p><h3 style="margin-top:10px">Get in touch</h3><p style="color:var(--muted)">${tel}</p><p style="color:var(--muted)">${mail}</p><div class="btn-row" style="margin-top:18px"><a class="btn btn-ink" href="#book">Send an enquiry</a></div></div>`;
 
     // On opening day the open-version hero leads with the grand opening
     if (new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin' }).format(new Date()) === '2026-11-27') {
